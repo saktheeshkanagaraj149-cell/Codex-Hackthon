@@ -1,0 +1,125 @@
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import type { CaseFile, Viewport } from './types.js';
+
+const base = new URL(process.env.QA_TARGET_URL || 'https://hms-medico-77w5.vercel.app/#overview');
+if (!['http:', 'https:'].includes(base.protocol)) throw new Error('QA_TARGET_URL must use HTTP or HTTPS');
+const routes = [
+  ['overview', 'Overview'], ['patients', 'Patients'], ['doctors', 'Care team'],
+  ['appointments', 'Appointments'], ['emr', 'Medical records'], ['lab', 'Lab orders'],
+  ['pharmacy', 'Pharmacy'], ['billing', 'Billing'], ['notifications', 'Notifications'],
+];
+const viewports = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
+const knownWorkspaceRoutes = [...routes.map(([name]) => name), 'services', 'tests', 'dispenses'];
+const findings: CaseFile[] = [];
+const runNotes: string[] = [];
+const stamp = new Date().toISOString();
+await mkdir('reports/screenshots', { recursive: true });
+
+// Persist only coarse diagnostics. Browser messages and URLs can contain patient data.
+function safeMessage(message: string) {
+  const text = String(message);
+  const kind = text.match(/\b(TypeError|ReferenceError|SyntaxError|RangeError|Error)\b/)?.[1];
+  if (kind) return `${kind} (details omitted)`;
+  if (/failed to load resource/i.test(text)) return 'Resource failed to load';
+  return 'Browser console message (details omitted)';
+}
+function safeUrl(value: string) {
+  try { return `${new URL(value).origin}/`; } catch { return `${base.origin}/`; }
+}
+function idFor(route: string, viewport: Viewport, category: CaseFile['category'], key: string) {
+  return 'QA-' + createHash('sha256').update(JSON.stringify([base.origin, route, viewport, category, key])).digest('hex').slice(0, 16).toUpperCase();
+}
+const maskStyle = `* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; background-image: none !important; border-color: #888 !important; } img, svg, canvas, video, iframe, input, textarea, select, [contenteditable] { visibility: hidden !important; } *::before, *::after { content: none !important; }`;
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const viewport of viewports) {
+    const context = await browser.newContext({ viewport });
+    for (const [route, heading] of routes) {
+      const page = await context.newPage();
+      const consoleErrors: CaseFile['consoleErrors'] = [];
+      const networkFailures: CaseFile['networkFailures'] = [];
+      const pending: CaseFile[] = [];
+      const seen = new Set<string>();
+      const url = new URL(base.href);
+      url.hash = route;
+      function add(category: CaseFile['category'], key: string, title: string, severity: CaseFile['severity'], steps: string[], extra: Partial<CaseFile> = {}) {
+        const id = idFor(route, viewport, category, key);
+        if (seen.has(id)) return;
+        seen.add(id);
+        pending.push({ id, title, severity, category, targetUrl: url.href, viewport,
+          reproSteps: [`Open the ${route} workspace page at the recorded viewport.`, ...steps],
+          consoleErrors: [], networkFailures: [], screenshotPath: null, timestamp: stamp, ...extra });
+      }
+      page.on('console', msg => {
+        if (msg.type() === 'error') consoleErrors.push({ level: 'error', message: safeMessage(msg.text()) });
+      });
+      page.on('pageerror', error => consoleErrors.push({ level: 'error', message: safeMessage(error.name) }));
+      page.on('requestfailed', request => networkFailures.push({ url: safeUrl(request.url()), method: request.method(), status: null, error: 'Request failed or was aborted' }));
+      page.on('response', response => {
+        if (response.status() >= 400) networkFailures.push({ url: safeUrl(response.url()), method: response.request().method(), status: response.status(), error: null });
+      });
+      try {
+        const start = new URL(base.href);
+        start.hash = 'overview';
+        let response = await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        if (route !== 'overview') {
+          await page.getByRole('heading', { name: 'Overview', exact: true }).first().waitFor({ timeout: 8000 });
+          const link = page.locator(`a[href$="#${route}"]:visible`).first();
+          if (await link.count()) {
+            await link.click({ timeout: 5000 });
+            if (new URL(page.url()).hash.split('?')[0] !== `#${route}`) {
+              add('ui', 'navigation', 'Workspace link did not navigate', 'medium', ['Select the workspace navigation link and check the destination.']);
+            }
+          } else {
+            await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 20000 });
+            runNotes.push(`${route} at ${viewport.width}: navigation link not visible, checked direct route`);
+          }
+        }
+        if (response && response.status() >= 400) runNotes.push(`${route}: HTTP ${response.status()}`);
+        await page.getByRole('heading', { name: heading, exact: true }).first().waitFor({ timeout: 8000 }).catch(() => {
+          add('ui', 'missing-heading', `Expected ${heading} heading did not appear`, 'medium', ['Check whether the page heading appears within eight seconds.']);
+        });
+        await page.waitForTimeout(1500);
+        const brokenLink = await page.locator('a:visible').evaluateAll((anchors, knownRoutes) => anchors.some(a => {
+          const href = a.getAttribute('href');
+          if (!href || href === '#') return true;
+          const dest = new URL(href, location.href);
+          if (dest.origin !== location.origin || dest.pathname !== location.pathname || !dest.hash) return false;
+          const fragment = dest.hash.slice(1).split('?')[0];
+          return !knownRoutes.includes(fragment) && !document.getElementById(fragment);
+        }), knownWorkspaceRoutes);
+        if (brokenLink) {
+          add('ui', 'broken-link', 'Visible link has no recognized destination', 'medium', ['Inspect visible links for empty or unrecognized page destinations.']);
+        }
+        const overflow = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+        if (overflow.scroll > overflow.width + 1) {
+          add('responsive', 'horizontal-overflow', 'Page exceeds viewport width', 'medium', ['Check for horizontal page scrolling.']);
+        }
+        const axe = await new AxeBuilder({ page }).analyze();
+        for (const violation of axe.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')) {
+          add('a11y', violation.id, `Accessibility: ${violation.id}`, violation.impact === 'critical' ? 'high' : 'medium',
+            [`Run an accessibility scan and inspect the ${violation.id} finding (${violation.nodes.length} affected elements).`]);
+        }
+      } catch (error) {
+        runNotes.push(`${route} ${viewport.width}x${viewport.height}: check interrupted (${error instanceof Error ? error.name : 'unknown'})`);
+      }
+      if (consoleErrors.length) add('console', 'browser-errors', 'Browser console or page errors', 'medium', ['Open browser developer tools and inspect the console.'], { consoleErrors: consoleErrors.slice(0, 20) });
+      if (networkFailures.length) add('network', 'request-failures', 'Requests failed during page load', 'medium', ['Inspect the Network panel during page load.'], { networkFailures: networkFailures.slice(0, 20) });
+      if (pending.length) {
+        const screenshotPath = `screenshots/${route}-${viewport.width}.png`;
+        try {
+          await page.screenshot({ path: `reports/${screenshotPath}`, style: maskStyle, timeout: 5000, animations: 'disabled' });
+          for (const finding of pending) finding.screenshotPath = screenshotPath;
+        } catch { runNotes.push(`${route}: sanitized screenshot unavailable`); }
+        findings.push(...pending);
+      }
+      await page.close();
+    }
+    await context.close();
+  }
+} finally { await browser.close(); }
+await writeFile('reports/run-results.json', JSON.stringify({ timestamp: stamp, findings, notes: runNotes }, null, 2));
+console.log(`Collected ${findings.length} findings. ${runNotes.length} run notes.`);

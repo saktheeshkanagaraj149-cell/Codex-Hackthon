@@ -1,0 +1,19 @@
+{
+  "id": "QA-0562DF7159EEF4A2",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#emr",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reproSteps": [
+    "Open the emr workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (21 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/emr-1440.png",
+  "timestamp": "2026-12-25T13:46:07.281Z"
+}

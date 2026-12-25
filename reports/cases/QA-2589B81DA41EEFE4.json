@@ -1,0 +1,19 @@
+{
+  "id": "QA-2589B81DA41EEFE4",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#notifications",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reproSteps": [
+    "Open the notifications workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (12 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/notifications-1440.png",
+  "timestamp": "2026-12-25T13:46:07.281Z"
+}

@@ -1,0 +1,156 @@
+{
+  "timestamp": "2026-12-25T13:46:07.281Z",
+  "total": 18,
+  "cases": [
+    {
+      "id": "QA-0562DF7159EEF4A2",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-0562DF7159EEF4A2.json",
+      "markdownPath": "cases/QA-0562DF7159EEF4A2.md"
+    },
+    {
+      "id": "QA-0A5807D022C8A458",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-0A5807D022C8A458.json",
+      "markdownPath": "cases/QA-0A5807D022C8A458.md"
+    },
+    {
+      "id": "QA-0E5F2613565E6D00",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-0E5F2613565E6D00.json",
+      "markdownPath": "cases/QA-0E5F2613565E6D00.md"
+    },
+    {
+      "id": "QA-0FC8D0D56C16E41C",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-0FC8D0D56C16E41C.json",
+      "markdownPath": "cases/QA-0FC8D0D56C16E41C.md"
+    },
+    {
+      "id": "QA-1839B23612E41798",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-1839B23612E41798.json",
+      "markdownPath": "cases/QA-1839B23612E41798.md"
+    },
+    {
+      "id": "QA-1AB474ABE101459E",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-1AB474ABE101459E.json",
+      "markdownPath": "cases/QA-1AB474ABE101459E.md"
+    },
+    {
+      "id": "QA-238EC4A791318D81",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-238EC4A791318D81.json",
+      "markdownPath": "cases/QA-238EC4A791318D81.md"
+    },
+    {
+      "id": "QA-2589B81DA41EEFE4",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-2589B81DA41EEFE4.json",
+      "markdownPath": "cases/QA-2589B81DA41EEFE4.md"
+    },
+    {
+      "id": "QA-40112136398C2A46",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-40112136398C2A46.json",
+      "markdownPath": "cases/QA-40112136398C2A46.md"
+    },
+    {
+      "id": "QA-7FA864FD49E060A7",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-7FA864FD49E060A7.json",
+      "markdownPath": "cases/QA-7FA864FD49E060A7.md"
+    },
+    {
+      "id": "QA-8963E59A2F65D6EA",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-8963E59A2F65D6EA.json",
+      "markdownPath": "cases/QA-8963E59A2F65D6EA.md"
+    },
+    {
+      "id": "QA-89759B5200828FF8",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-89759B5200828FF8.json",
+      "markdownPath": "cases/QA-89759B5200828FF8.md"
+    },
+    {
+      "id": "QA-8A2FDDEE4DAB1A45",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-8A2FDDEE4DAB1A45.json",
+      "markdownPath": "cases/QA-8A2FDDEE4DAB1A45.md"
+    },
+    {
+      "id": "QA-8DB2C8AE9BB1EAE9",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-8DB2C8AE9BB1EAE9.json",
+      "markdownPath": "cases/QA-8DB2C8AE9BB1EAE9.md"
+    },
+    {
+      "id": "QA-CBD9928AA50B3E49",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-CBD9928AA50B3E49.json",
+      "markdownPath": "cases/QA-CBD9928AA50B3E49.md"
+    },
+    {
+      "id": "QA-D4D1C4C7161FA96C",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-D4D1C4C7161FA96C.json",
+      "markdownPath": "cases/QA-D4D1C4C7161FA96C.md"
+    },
+    {
+      "id": "QA-E31DF72FA875625E",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-E31DF72FA875625E.json",
+      "markdownPath": "cases/QA-E31DF72FA875625E.md"
+    },
+    {
+      "id": "QA-F57AE45A66471DF5",
+      "title": "Accessibility: color-contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "jsonPath": "cases/QA-F57AE45A66471DF5.json",
+      "markdownPath": "cases/QA-F57AE45A66471DF5.md"
+    }
+  ],
+  "notes": [
+    "doctors at 390: navigation link not visible, checked direct route",
+    "lab at 390: navigation link not visible, checked direct route",
+    "billing at 390: navigation link not visible, checked direct route",
+    "notifications at 390: navigation link not visible, checked direct route"
+  ]
+}
