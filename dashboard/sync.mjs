@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,6 +6,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const reports = resolve(root, 'reports');
 const output = resolve(root, 'dashboard/public/qa-data');
 const summary = JSON.parse(await readFile(resolve(reports, 'summary.json'), 'utf8'));
+// This directory is owned by the sync script. Rebuild it to remove stale cases.
+await rm(output, { recursive: true, force: true });
 async function copyReport(relative) {
   const source = resolve(reports, relative);
   const destination = resolve(output, relative);

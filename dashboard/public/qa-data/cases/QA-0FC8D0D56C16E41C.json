@@ -10,11 +10,11 @@
   },
   "reproSteps": [
     "Open the overview workspace page at the recorded viewport.",
-    "Run an accessibility scan and inspect the color-contrast finding (29 affected elements)."
+    "Run an accessibility scan and inspect the color-contrast finding (3 affected elements)."
   ],
   "consoleErrors": [],
   "networkFailures": [],
   "screenshotPath": "screenshots/overview-1440.png",
-  "timestamp": "2026-12-25T14:18:57.863Z",
-  "affectedElement": "span (29 affected elements)"
+  "timestamp": "2026-12-25T14:30:51.859Z",
+  "affectedElement": "span (3 affected elements)"
 }

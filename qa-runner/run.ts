@@ -66,6 +66,14 @@ try {
         const start = new URL(base.href);
         start.hash = 'overview';
         const response = await page.goto(start.href, { waitUntil: 'commit', timeout: 30000 });
+        // The Medico heading is visible before its workspace controls are ready.
+        if (base.hostname === 'hms-medico-77w5.vercel.app') {
+          await page.getByText('Student Workspace', { exact: true }).waitFor({ state: 'visible', timeout: 30000 });
+        } else if (process.env.QA_READY_SELECTOR) {
+          await page.locator(process.env.QA_READY_SELECTOR).waitFor({ state: 'visible', timeout: 30000 });
+        } else {
+          await page.waitForLoadState('domcontentloaded', { timeout: 30000 });
+        }
         if (route !== 'overview') {
           await page.getByRole('heading', { name: 'Overview', exact: true }).first().waitFor({ timeout: 20000 });
           const mobile = viewport.width < 680;

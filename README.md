@@ -1,15 +1,49 @@
-# Site Anomaly Notes
+# Codex Functional QA & Issue Reporter
 
-Reviewed site: https://hms-medico-77w5.vercel.app/#overview
+An open source workspace for turning browser QA observations into structured bug reports. Run Playwright checks, export validated Markdown and JSON cases, and explore the results in a React dashboard.
 
-## Observed anomalies
+The Medico case study uses read only navigation at [Medico Overview](https://hms-medico-77w5.vercel.app/#overview). The runner captures console and request failures, accessibility findings, navigation problems, and horizontal overflow across desktop and mobile viewports.
 
-- **Dashboard and list counts disagree.** The overview shows 777 total patients and 2,282 care team members. The Patients page shows 2,280 records, while the Care team page shows 777 records.
-- **Appointment dates and times look malformed.** The overview shows dates such as “Jan 1, 1” and visits with end times before their start times, such as 10:00–09:00.
-- **Several pages remained on a loading message.** Appointments, Medical records, Laboratory, and Pharmacy still displayed “Loading…” during the check, so their loaded states could not be assessed.
-- **Service status did not finish checking.** The Service status page continued to show “Checking all nine services…” across repeated reads.
-- **Some patient data looks implausible or incomplete.** The patient list included dates of birth in 2030 and 2040, and a phone number displayed as `0000000123`.
+## Architecture
 
-## Scope and limits
+| Directory | Purpose |
+| --- | --- |
+| `qa-runner/` | Playwright browser checks and axe-core accessibility scans |
+| `reporter/` | Schema validation and Markdown and JSON exports |
+| `schemas/` | Case file JSON Schema |
+| `reports/` | Generated summary, cases, and masked screenshots |
+| `dashboard/` | React, Vite, and Tailwind report viewer |
+| `tests/` | Node test runner checks for reports and dashboard sync |
+| `docs/` | Design, roadmap, review notes, and evidence |
 
-This was a read-only check of the rendered website. No records were added, edited, or deleted. These are visible observations; their underlying causes have not been confirmed. Loading states may be transient, and the site should be revisited to determine whether they resolve.
+## Quickstart
+
+Use Node.js 22 or newer. From the repository root, install dependencies and Chromium.
+
+```sh
+npm ci
+npx playwright install chromium
+npm ci --prefix dashboard
+```
+
+Run the tests, generate a fresh report, and sync the dashboard.
+
+```sh
+npm test
+npm run qa
+npm run sync-dashboard
+npm run dev --prefix dashboard
+```
+
+The default target is Medico. Set `QA_TARGET_URL` to an authorized target with the same workspace routes. For other page initialization signals, set `QA_READY_SELECTOR` to a visible element that appears when the workspace is ready. The Medico target uses its `Student Workspace` indicator.
+
+Build the dashboard with `npm run build --prefix dashboard`. Vercel uses the repository root and `vercel.json` to install, sync, and build the static viewer. Review generated files before publishing them.
+
+## Project records
+
+- [Agent instructions](AGENTS.md)
+- [Codex Evidence Pack](docs/CODEX_EVIDENCE_PACK.md)
+- [Four week plan](docs/4_WEEK_PLAN.md)
+- [Architecture design](docs/DESIGN.md)
+- [Stage 6 review](docs/REVIEW.md)
+- [Earlier case study notes](docs/CASE_STUDY_NOTES.md)

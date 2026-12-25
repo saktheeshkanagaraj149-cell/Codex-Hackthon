@@ -5,7 +5,7 @@
 - **Category:** a11y
 - **Target:** https://hms-medico-77w5.vercel.app/#lab
 - **Viewport:** 390 × 844
-- **Observed:** 2026-12-25T14:18:57.863Z
+- **Observed:** 2026-12-25T14:30:51.859Z
 
 ## Reproduction steps
 
