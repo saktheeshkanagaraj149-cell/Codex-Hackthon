@@ -14,6 +14,8 @@ Record one row per milestone. Add rows as work proceeds. Use the actual model an
 | Deploy | Verify Vercel production build and document release settings | GPT-6 Codex | Unknown | Clean installs, production build, and asset verification passed locally. The client did not expose the effort setting. | `c919df5a26d3029c213fe4f435bfb55ca91c32d4` |
 | Automate | Add scheduled QA and dashboard build workflow | GPT-6 Codex | Unknown | YAML syntax and local summary generation passed. The client did not expose the effort setting. | `e72c69dd7eca310e487e3c0cf28fb06783b597b7` |
 
+Reasoning Effort is recorded as `Unknown` because the client session did not expose the setting. Double-check the exact model label before final submission.
+
 Stage 6 verification passed six of six unit tests and the dashboard production build. The corrected sweep passed eight desktop and eight mobile navigation clicks and generated 18 accessibility cases.
 
 ## All 8 Stages Complete
@@ -33,11 +35,17 @@ The Vercel deployment and hosted GitHub Actions run remain to be verified after 
 
 ## Milestone notes
 
-The case study is the Medico hospital workspace. Previous observations are recorded in the root README and remain unverified as to cause.
+Stage 1 pivoted from security auditing and OWASP assessment to the Functional QA & Issue Reporter to match Codex's supported scope and guardrails. The case study is the Medico hospital workspace. Earlier observations are recorded in `docs/CASE_STUDY_NOTES.md` and remain unverified as to cause.
 
 Stage 4A adds the runner and reporter. The corrected sweep generated 18 cases across desktop and mobile. Four mobile routes were checked directly because their navigation links were not visible. Review automated accessibility findings before filing them. Stage 4B adds the static dashboard and report synchronization.
 
-Stage 5 verification passed all six unit and sync tests. The final browser sweep generated 24 cases, including 18 accessibility cases and six mobile navigation findings. Three drawer checks and three link checks failed during the run. Direct route checks followed those failures. The cause of the intermittent navigation behavior remains unconfirmed.
+Stage 5 verification passed all six unit and sync tests. The browser sweep generated 24 cases, including 18 accessibility cases and six mobile navigation findings. Three drawer checks and three link checks failed during the run. Direct route checks followed those failures.
+
+Stage 6 identified the six mobile failures as a runner readiness race. Commit `cbefdea` fixed the wait, with 16/16 navigation checks passing and 18 validated accessibility cases remaining.
+
+Stage 7 verified clean local Vercel installs, the production build, and dashboard assets in `c919df5`. Hosted deployment remains pending.
+
+Stage 8 added the GitHub Actions workflow and verified YAML syntax and local summary generation in `e72c69d`. The hosted workflow run remains pending.
 
 ## Entry template
 
