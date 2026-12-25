@@ -18,7 +18,7 @@ The Medico case study uses read only navigation at [Medico Overview](https://hms
 
 ## Quickstart
 
-Use Node.js 22 or newer. From the repository root, install dependencies and Chromium.
+Use Node.js 22.12.0 or newer. From the repository root, install dependencies and Chromium.
 
 ```sh
 npm ci

@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "qa": "tsx qa-runner/run.ts && tsx reporter/generate.ts",
     "test": "tsx --test tests/reporter.test.ts tests/sync.test.ts",
+    "typecheck": "tsc --noEmit",
     "sync-dashboard": "node dashboard/sync.mjs",
     "verify-dashboard": "node scripts/verify-dashboard.mjs"
   },

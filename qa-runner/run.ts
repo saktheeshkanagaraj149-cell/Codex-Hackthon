@@ -16,7 +16,13 @@ const viewports = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
 const knownWorkspaceRoutes = [...routes.map(([name]) => name), 'services', 'tests', 'dispenses'];
 const findings: CaseFile[] = [];
 const runNotes: string[] = [];
+let interruptedChecks = 0;
 const stamp = new Date().toISOString();
+const target = new URL(base.href);
+target.username = '';
+target.password = '';
+target.search = '';
+target.hash = 'overview';
 await mkdir('reports/screenshots', { recursive: true });
 
 // Persist only coarse diagnostics. Browser messages and URLs can contain patient data.
@@ -63,9 +69,11 @@ try {
         if (response.status() >= 400) networkFailures.push({ url: safeUrl(response.url()), method: response.request().method(), status: response.status(), error: null });
       });
       try {
+        let navigationClicked = false;
         const start = new URL(base.href);
         start.hash = 'overview';
         const response = await page.goto(start.href, { waitUntil: 'commit', timeout: 30000 });
+        if (response && response.status() >= 400) throw new Error(`Initial page returned HTTP ${response.status()}`);
         // The Medico heading is visible before its workspace controls are ready.
         if (base.hostname === 'hms-medico-77w5.vercel.app') {
           await page.getByText('Student Workspace', { exact: true }).waitFor({ state: 'visible', timeout: 30000 });
@@ -79,7 +87,7 @@ try {
           const mobile = viewport.width < 680;
           const navigation = await navigateFromOverview(page, route, mobile);
           if (navigation === 'clicked') {
-            runNotes.push(`${route} at ${viewport.width}: navigation click passed`);
+            navigationClicked = true;
           } else {
             const title = navigation === 'menu-missing' ? 'Mobile navigation toggle not found' : navigation === 'menu-did-not-open' ? 'Mobile navigation drawer did not open' : navigation === 'link-missing' ? 'Workspace navigation link not available' : 'Workspace link did not navigate';
             add(mobile ? 'responsive' : 'ui', `navigation-${navigation}`, title, 'medium', ['Open the workspace navigation and select the destination.']);
@@ -87,10 +95,13 @@ try {
             runNotes.push(`${route} at ${viewport.width}: ${navigation}; checked direct route after navigation failure`);
           }
         }
-        if (response && response.status() >= 400) runNotes.push(`${route}: HTTP ${response.status()}`);
-        await page.getByRole('heading', { name: heading, exact: true }).first().waitFor({ timeout: 8000 }).catch(() => {
+        const headingReady = await page.getByRole('heading', { name: heading, exact: true }).first()
+          .waitFor({ timeout: 8000 }).then(() => true, () => false);
+        if (!headingReady) {
           add('ui', 'missing-heading', `Expected ${heading} heading did not appear`, 'medium', ['Check whether the page heading appears within eight seconds.']);
-        });
+          throw new Error('Destination heading did not appear');
+        }
+        if (navigationClicked) runNotes.push(`${route} at ${viewport.width}: navigation click passed`);
         await page.waitForTimeout(1500);
         const brokenLink = await page.locator('a:visible').evaluateAll((anchors, knownRoutes) => anchors.some(a => {
           const href = a.getAttribute('href');
@@ -115,6 +126,7 @@ try {
             { affectedElement: `${tag} (${violation.nodes.length} affected elements)` });
         }
       } catch (error) {
+        interruptedChecks++;
         runNotes.push(`${route} ${viewport.width}x${viewport.height}: check interrupted (${error instanceof Error ? error.name : 'unknown'})`);
       }
       if (consoleErrors.length) add('console', 'browser-errors', 'Browser console or page errors', 'medium', ['Open browser developer tools and inspect the console.'], { consoleErrors: consoleErrors.slice(0, 20) });
@@ -132,5 +144,9 @@ try {
     await context.close();
   }
 } finally { await browser.close(); }
-await writeFile('reports/run-results.json', JSON.stringify({ timestamp: stamp, findings, notes: runNotes }, null, 2));
+await writeFile('reports/run-results.json', JSON.stringify({ timestamp: stamp, targetUrl: target.href, complete: interruptedChecks === 0, interruptedChecks, findings, notes: runNotes }, null, 2));
 console.log(`Collected ${findings.length} findings. ${runNotes.length} run notes.`);
+if (interruptedChecks) {
+  console.error(`${interruptedChecks} checks interrupted. The run is incomplete.`);
+  process.exitCode = 1;
+}

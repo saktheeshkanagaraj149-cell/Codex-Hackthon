@@ -6,7 +6,7 @@ Import this repository into Vercel and select the repository root as the Root Di
 
 | Setting | Value |
 | --- | --- |
-| Node.js | 22.x or newer supported version |
+| Node.js | 22.12.0 or newer supported version |
 | Install command | `npm ci && npm ci --prefix dashboard` |
 | Build command | `npm run sync-dashboard && npm run build --prefix dashboard` |
 | Output directory | `dashboard/dist` |

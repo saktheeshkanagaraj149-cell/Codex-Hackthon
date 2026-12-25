@@ -44,6 +44,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run unit and schema tests
         run: npm test
+      - name: Type-check root runner and reporter
+        run: npm run typecheck
       - name: Run functional QA
         id: qa
         run: npm run qa

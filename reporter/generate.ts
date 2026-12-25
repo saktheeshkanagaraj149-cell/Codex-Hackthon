@@ -3,7 +3,8 @@ import type { CaseFile } from '../qa-runner/types.js';
 import { createCaseValidator, renderMarkdown } from './case.js';
 
 const schema = JSON.parse(await readFile('schemas/case-file.schema.json', 'utf8'));
-const run = JSON.parse(await readFile('reports/run-results.json', 'utf8')) as { timestamp: string; findings: CaseFile[]; notes: string[] };
+const run = JSON.parse(await readFile('reports/run-results.json', 'utf8')) as { timestamp: string; targetUrl: string; complete: boolean; findings: CaseFile[]; notes: string[] };
+if (!run.complete) throw new Error('Cannot publish an incomplete QA run');
 const validate = createCaseValidator(schema);
 const cases = [...new Map(run.findings.map(f => [f.id, f])).values()].sort((a, b) => a.id.localeCompare(b.id));
 for (const item of cases) {
@@ -22,7 +23,7 @@ for (const item of cases) {
   await writeFile(`reports/${markdownPath}`, renderMarkdown(item));
   entries.push({ id: item.id, title: item.title, severity: item.severity, category: item.category, jsonPath, markdownPath });
 }
-const summary = { timestamp: run.timestamp, total: entries.length, cases: entries, notes: run.notes };
+const summary = { timestamp: run.timestamp, targetUrl: run.targetUrl, total: entries.length, cases: entries, notes: run.notes };
 // Remove only obsolete files named by the previous generated summary.
 let previous: { cases: { id: string; jsonPath: string; markdownPath: string }[] } | null = null;
 try { previous = JSON.parse(await readFile('reports/summary.json', 'utf8')); }

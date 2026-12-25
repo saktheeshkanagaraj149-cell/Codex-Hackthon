@@ -47,6 +47,8 @@ Stage 7 verified clean local Vercel installs, the production build, and dashboar
 
 Stage 8 added the GitHub Actions workflow and verified YAML syntax and local summary generation in `e72c69d`. The hosted workflow run remains pending.
 
+Maintainability review hardened incomplete-run handling, destination verification, dashboard sync, and target metadata. CI now type-checks the root project, and the Node minimum is 22.12.0. Root TypeScript, 7/7 tests, the QA sweep, dashboard sync, production build, and asset verification passed locally. Navigation adapter changes were deferred.
+
 ## Entry template
 
 | Lifecycle Stage | Task | Model Used | Reasoning Effort | Rationale | Commit Hash |

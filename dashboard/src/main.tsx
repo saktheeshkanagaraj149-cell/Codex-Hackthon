@@ -5,7 +5,7 @@ import './style.css';
 type Severity = 'critical' | 'high' | 'medium' | 'low';
 type Category = 'a11y' | 'console' | 'network' | 'ui' | 'responsive';
 type Entry = { id: string; title: string; severity: Severity; category: Category; jsonPath: string; markdownPath: string };
-type Summary = { timestamp: string; total: number; cases: Entry[]; notes: string[] };
+type Summary = { timestamp: string; targetUrl?: string; total: number; cases: Entry[]; notes: string[] };
 type Case = Entry & { targetUrl: string; viewport: { width: number; height: number }; reproSteps: string[]; affectedElement?: string; consoleErrors: { level: string; message: string }[]; networkFailures: { url: string; status: number | null; error: string | null }[]; screenshotPath: string | null; timestamp: string };
 type View = 'overview' | 'cases' | 'evidence';
 const categories: { key: Category; label: string }[] = [
@@ -54,8 +54,8 @@ function CaseTable({ entries, open }: { entries: Entry[]; open: (entry: Entry) =
 function Overview({ summary, open, navigate }: { summary: Summary; open: (e: Entry) => void; navigate: (v: View) => void }) {
   const counts = categories.map(c => ({ ...c, count: summary.cases.filter(e => e.category === c.key).length }));
   const [first, setFirst] = useState<Case | null>(null);
-  useEffect(() => { if (summary.cases[0]) load<Case>(summary.cases[0].jsonPath).then(setFirst).catch(() => setFirst(null)); }, [summary]);
-  const targetUrl = first ? `${new URL(first.targetUrl).origin}/#overview` : 'No target recorded';
+  useEffect(() => { if (!summary.targetUrl && summary.cases[0]) load<Case>(summary.cases[0].jsonPath).then(setFirst).catch(() => setFirst(null)); }, [summary]);
+  const targetUrl = summary.targetUrl || (first ? first.targetUrl : 'No target recorded');
   return <>
     <div className="hero"><div className="eyebrow"><span className="dot"/> QA WORKSPACE</div><h1>Quality overview</h1><p>Review the latest automated findings and explore their evidence.</p></div>
     <div className="kpis">
