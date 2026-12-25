@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "npm ci --prefix dashboard",
-  "buildCommand": "npm run build --prefix dashboard",
+  "installCommand": "npm ci && npm ci --prefix dashboard",
+  "buildCommand": "npm run sync-dashboard && npm run build --prefix dashboard",
   "outputDirectory": "dashboard/dist"
 }

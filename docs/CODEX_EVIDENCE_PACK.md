@@ -10,7 +10,8 @@ Record one row per milestone. Add rows as work proceeds. Use the actual model an
 | Build | Implement QA runner and reporter, run Medico sweep | GPT-6 Codex | Unknown | Stage 4A produced 18 validated medium severity accessibility cases for color contrast. The client did not expose the effort setting. | `952ca9838ed4a65b7cce94e157d2bbd6c9813006` |
 | Build | Implement static dashboard and report synchronization | GPT-6 Codex | Unknown | Stage 4B covers the overview, case explorer, evidence pack, and Vercel build. The client did not expose the effort setting. | `22db18acb1ed97459c656153e2c88a6183b4f61a` |
 | Test | Add schema, Markdown and sync tests and verify mobile navigation | GPT-6 Codex | Unknown | Six of six tests passed and 24 cases validated, including six mobile navigation findings. The client did not expose the effort setting. | `db71b79edc4670d0e68383150fecbcda02c42863` |
-| Review | Investigate mobile navigation and review repository hygiene | GPT-6 Codex | Unknown | Waiting for workspace readiness resolved the observed runner failures. The client did not expose the effort setting. | Pending |
+| Review | Investigate mobile navigation and review repository hygiene | GPT-6 Codex | Unknown | Waiting for workspace readiness eliminated six false positives. All 16 navigation checks passed with 18 validated accessibility cases. The client did not expose the effort setting. | `cbefdea1a42eaf7d761ae6d1d843ee51b81a0bad` |
+| Deploy | Verify Vercel production build and document release settings | GPT-6 Codex | Unknown | Clean installs, production build, and asset verification passed locally. The client did not expose the effort setting. | Pending |
 
 Stage 6 verification passed six of six unit tests and the dashboard production build. The corrected sweep passed eight desktop and eight mobile navigation clicks and generated 18 accessibility cases.
 
