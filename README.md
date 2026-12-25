@@ -39,6 +39,10 @@ The default target is Medico. Set `QA_TARGET_URL` to an authorized target with t
 
 Build the dashboard with `npm run build --prefix dashboard`. Vercel uses the repository root and `vercel.json` to install, sync, and build the static viewer. Review generated files before publishing them.
 
+## Automation
+
+The GitHub Actions workflow runs on pushes to `main`, pull requests, Mondays at 03:00 UTC, and manual dispatch. Manual runs accept an authorized target URL and a readiness selector. Repository variables `QA_TARGET_URL` and `QA_READY_SELECTOR` can supply defaults. Each successful sweep uploads `reports/` and adds category totals to the job summary.
+
 ## Project records
 
 - [Agent instructions](AGENTS.md)

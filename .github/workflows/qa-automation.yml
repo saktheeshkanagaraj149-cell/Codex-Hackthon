@@ -1,0 +1,66 @@
+name: Functional QA automation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: Authorized workspace URL
+        required: false
+        type: string
+      ready_selector:
+        description: Visible selector indicating the workspace is ready
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      QA_TARGET_URL: "${{ inputs.target_url || vars.QA_TARGET_URL || 'https://hms-medico-77w5.vercel.app/#overview' }}"
+      QA_READY_SELECTOR: "${{ inputs.ready_selector || vars.QA_READY_SELECTOR || '' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dashboard/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix dashboard
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run unit and schema tests
+        run: npm test
+      - name: Run functional QA
+        id: qa
+        run: npm run qa
+      - name: Sync and build dashboard
+        run: |
+          npm run sync-dashboard
+          npm run build --prefix dashboard
+          npm run verify-dashboard
+      - name: Upload QA reports
+        if: always() && steps.qa.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: functional-qa-reports-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: error
+      - name: Write QA summary
+        if: always()
+        env:
+          QA_OUTCOME: "${{ steps.qa.outcome }}"
+        run: node scripts/ci-summary.mjs
