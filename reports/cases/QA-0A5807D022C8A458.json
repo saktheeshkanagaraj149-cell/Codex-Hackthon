@@ -15,5 +15,6 @@
   "consoleErrors": [],
   "networkFailures": [],
   "screenshotPath": "screenshots/pharmacy-390.png",
-  "timestamp": "2026-12-25T13:46:07.281Z"
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "label (5 affected elements)"
 }

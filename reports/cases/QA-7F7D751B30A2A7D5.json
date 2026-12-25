@@ -1,0 +1,19 @@
+{
+  "id": "QA-7F7D751B30A2A7D5",
+  "title": "Mobile navigation drawer did not open",
+  "severity": "medium",
+  "category": "responsive",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#pharmacy",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reproSteps": [
+    "Open the pharmacy workspace page at the recorded viewport.",
+    "Open the workspace navigation and select the destination."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/pharmacy-390.png",
+  "timestamp": "2026-12-25T14:18:57.863Z"
+}

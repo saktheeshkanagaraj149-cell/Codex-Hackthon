@@ -1,0 +1,20 @@
+{
+  "id": "QA-89759B5200828FF8",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#billing",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reproSteps": [
+    "Open the billing workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (21 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/billing-390.png",
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "label (21 affected elements)"
+}

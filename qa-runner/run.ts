@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import type { CaseFile, Viewport } from './types.js';
+import { navigateFromOverview } from './navigation.js';
 
 const base = new URL(process.env.QA_TARGET_URL || 'https://hms-medico-77w5.vercel.app/#overview');
 if (!['http:', 'https:'].includes(base.protocol)) throw new Error('QA_TARGET_URL must use HTTP or HTTPS');
@@ -64,18 +65,18 @@ try {
       try {
         const start = new URL(base.href);
         start.hash = 'overview';
-        let response = await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        const response = await page.goto(start.href, { waitUntil: 'commit', timeout: 30000 });
         if (route !== 'overview') {
-          await page.getByRole('heading', { name: 'Overview', exact: true }).first().waitFor({ timeout: 8000 });
-          const link = page.locator(`a[href$="#${route}"]:visible`).first();
-          if (await link.count()) {
-            await link.click({ timeout: 5000 });
-            if (new URL(page.url()).hash.split('?')[0] !== `#${route}`) {
-              add('ui', 'navigation', 'Workspace link did not navigate', 'medium', ['Select the workspace navigation link and check the destination.']);
-            }
+          await page.getByRole('heading', { name: 'Overview', exact: true }).first().waitFor({ timeout: 20000 });
+          const mobile = viewport.width < 680;
+          const navigation = await navigateFromOverview(page, route, mobile);
+          if (navigation === 'clicked') {
+            runNotes.push(`${route} at ${viewport.width}: navigation click passed`);
           } else {
-            await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 20000 });
-            runNotes.push(`${route} at ${viewport.width}: navigation link not visible, checked direct route`);
+            const title = navigation === 'menu-missing' ? 'Mobile navigation toggle not found' : navigation === 'menu-did-not-open' ? 'Mobile navigation drawer did not open' : navigation === 'link-missing' ? 'Workspace navigation link not available' : 'Workspace link did not navigate';
+            add(mobile ? 'responsive' : 'ui', `navigation-${navigation}`, title, 'medium', ['Open the workspace navigation and select the destination.']);
+            await page.goto(url.href, { waitUntil: 'commit', timeout: 30000 });
+            runNotes.push(`${route} at ${viewport.width}: ${navigation}; checked direct route after navigation failure`);
           }
         }
         if (response && response.status() >= 400) runNotes.push(`${route}: HTTP ${response.status()}`);

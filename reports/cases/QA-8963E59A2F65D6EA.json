@@ -15,5 +15,6 @@
   "consoleErrors": [],
   "networkFailures": [],
   "screenshotPath": "screenshots/doctors-1440.png",
-  "timestamp": "2026-12-25T13:46:07.281Z"
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "span (23 affected elements)"
 }

@@ -5,7 +5,7 @@
 - **Category:** a11y
 - **Target:** https://hms-medico-77w5.vercel.app/#lab
 - **Viewport:** 390 × 844
-- **Observed:** 2026-12-25T13:46:07.281Z
+- **Observed:** 2026-12-25T14:18:57.863Z
 
 ## Reproduction steps
 
@@ -14,6 +14,7 @@
 
 ## Evidence
 
+- Affected element: label (20 affected elements)
 - Layout screenshot: [screenshots/lab-390.png](../screenshots/lab-390.png)
 
 ## Review

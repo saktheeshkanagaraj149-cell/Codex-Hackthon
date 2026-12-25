@@ -10,10 +10,11 @@
   },
   "reproSteps": [
     "Open the appointments workspace page at the recorded viewport.",
-    "Run an accessibility scan and inspect the color-contrast finding (20 affected elements)."
+    "Run an accessibility scan and inspect the color-contrast finding (6 affected elements)."
   ],
   "consoleErrors": [],
   "networkFailures": [],
   "screenshotPath": "screenshots/appointments-390.png",
-  "timestamp": "2026-12-25T13:46:07.281Z"
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "label (6 affected elements)"
 }

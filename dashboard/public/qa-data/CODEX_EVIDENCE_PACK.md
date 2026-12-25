@@ -1,0 +1,26 @@
+# Codex Evidence Pack
+
+Record one row per milestone. Add rows as work proceeds. Use the actual model and effort if known, and `Unknown` when the session does not expose them. Replace `Pending` with the resulting commit hash once available.
+
+| Lifecycle Stage | Task | Model Used | Reasoning Effort | Rationale | Commit Hash |
+| --- | --- | --- | --- | --- | --- |
+| Understand | Define functional QA scope and case study boundaries | GPT-6 Codex | Unknown | Scope and constraints documented from the project brief. | `d6c5c809c4f52a8bc0a393ceef26e4ce234a9371` |
+| Plan | Draft modular architecture and four week roadmap | GPT-6 Codex | Unknown | Planning covers dependencies and milestones across all eight stages. | `9f8a0601ac5163bda3848f07507f6fd63f3514cd` |
+| Design | Define case schema and module interfaces | GPT-6 Codex | Unknown | Architecture and schema design requested High. The client did not expose the actual effort setting. | `0084e19dd43af9be2d33ae052029b9bd7406fd2a` |
+| Build | Implement QA runner and reporter, run Medico sweep | GPT-6 Codex | Unknown | Stage 4A produced 18 validated medium severity accessibility cases for color contrast. The client did not expose the effort setting. | `952ca9838ed4a65b7cce94e157d2bbd6c9813006` |
+| Build | Implement static dashboard and report synchronization | GPT-6 Codex | Unknown | Stage 4B covers the overview, case explorer, evidence pack, and Vercel build. The client did not expose the effort setting. | `22db18acb1ed97459c656153e2c88a6183b4f61a` |
+| Test | Add schema, Markdown and sync tests and verify mobile navigation | GPT-6 Codex | Unknown | Six unit tests passed. The final sweep recorded six mobile navigation findings. The client did not expose the effort setting. | Pending |
+
+## Milestone notes
+
+The case study is the Medico hospital workspace. Previous observations are recorded in the root README and remain unverified as to cause.
+
+Stage 4A adds the runner and reporter. The corrected sweep generated 18 cases across desktop and mobile. Four mobile routes were checked directly because their navigation links were not visible. Review automated accessibility findings before filing them. Stage 4B adds the static dashboard and report synchronization.
+
+Stage 5 verification passed all six unit and sync tests. The final browser sweep generated 24 cases, including 18 accessibility cases and six mobile navigation findings. Three drawer checks and three link checks failed during the run. Direct route checks followed those failures. The cause of the intermittent navigation behavior remains unconfirmed.
+
+## Entry template
+
+| Lifecycle Stage | Task | Model Used | Reasoning Effort | Rationale | Commit Hash |
+| --- | --- | --- | --- | --- | --- |
+| Stage name | Milestone summary | Actual model | Low, Medium, High, or Unknown | Why this effort was chosen | Commit hash or Pending |

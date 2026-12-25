@@ -1,0 +1,19 @@
+{
+  "id": "QA-B71422B4CF9DB407",
+  "title": "Workspace link did not navigate",
+  "severity": "medium",
+  "category": "responsive",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#lab",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reproSteps": [
+    "Open the lab workspace page at the recorded viewport.",
+    "Open the workspace navigation and select the destination."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/lab-390.png",
+  "timestamp": "2026-12-25T14:18:57.863Z"
+}

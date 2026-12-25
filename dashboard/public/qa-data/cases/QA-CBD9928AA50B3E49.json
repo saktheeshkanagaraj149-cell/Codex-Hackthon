@@ -1,0 +1,20 @@
+{
+  "id": "QA-CBD9928AA50B3E49",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#appointments",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reproSteps": [
+    "Open the appointments workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (21 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/appointments-1440.png",
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "span (21 affected elements)"
+}

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "qa": "tsx qa-runner/run.ts && tsx reporter/generate.ts",
+    "test": "tsx --test tests/reporter.test.ts tests/sync.test.ts",
     "sync-dashboard": "node dashboard/sync.mjs"
   },
   "dependencies": {

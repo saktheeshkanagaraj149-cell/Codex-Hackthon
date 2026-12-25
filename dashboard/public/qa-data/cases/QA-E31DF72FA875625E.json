@@ -1,0 +1,20 @@
+{
+  "id": "QA-E31DF72FA875625E",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#patients",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reproSteps": [
+    "Open the patients workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (20 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/patients-1440.png",
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "span (20 affected elements)"
+}

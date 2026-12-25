@@ -1,0 +1,20 @@
+{
+  "id": "QA-1AB474ABE101459E",
+  "title": "Accessibility: color-contrast",
+  "severity": "medium",
+  "category": "a11y",
+  "targetUrl": "https://hms-medico-77w5.vercel.app/#overview",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reproSteps": [
+    "Open the overview workspace page at the recorded viewport.",
+    "Run an accessibility scan and inspect the color-contrast finding (10 affected elements)."
+  ],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "screenshotPath": "screenshots/overview-390.png",
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "affectedElement": "th (10 affected elements)"
+}

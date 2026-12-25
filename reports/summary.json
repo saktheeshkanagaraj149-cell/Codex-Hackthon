@@ -1,7 +1,15 @@
 {
-  "timestamp": "2026-12-25T13:46:07.281Z",
-  "total": 18,
+  "timestamp": "2026-12-25T14:18:57.863Z",
+  "total": 24,
   "cases": [
+    {
+      "id": "QA-005E09B4B4DC9547",
+      "title": "Workspace link did not navigate",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-005E09B4B4DC9547.json",
+      "markdownPath": "cases/QA-005E09B4B4DC9547.md"
+    },
     {
       "id": "QA-0562DF7159EEF4A2",
       "title": "Accessibility: color-contrast",
@@ -75,6 +83,22 @@
       "markdownPath": "cases/QA-40112136398C2A46.md"
     },
     {
+      "id": "QA-7B709CA5AE81008C",
+      "title": "Mobile navigation drawer did not open",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-7B709CA5AE81008C.json",
+      "markdownPath": "cases/QA-7B709CA5AE81008C.md"
+    },
+    {
+      "id": "QA-7F7D751B30A2A7D5",
+      "title": "Mobile navigation drawer did not open",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-7F7D751B30A2A7D5.json",
+      "markdownPath": "cases/QA-7F7D751B30A2A7D5.md"
+    },
+    {
       "id": "QA-7FA864FD49E060A7",
       "title": "Accessibility: color-contrast",
       "severity": "medium",
@@ -115,6 +139,14 @@
       "markdownPath": "cases/QA-8DB2C8AE9BB1EAE9.md"
     },
     {
+      "id": "QA-B71422B4CF9DB407",
+      "title": "Workspace link did not navigate",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-B71422B4CF9DB407.json",
+      "markdownPath": "cases/QA-B71422B4CF9DB407.md"
+    },
+    {
       "id": "QA-CBD9928AA50B3E49",
       "title": "Accessibility: color-contrast",
       "severity": "medium",
@@ -139,6 +171,22 @@
       "markdownPath": "cases/QA-E31DF72FA875625E.md"
     },
     {
+      "id": "QA-E5744340B9FD881C",
+      "title": "Workspace link did not navigate",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-E5744340B9FD881C.json",
+      "markdownPath": "cases/QA-E5744340B9FD881C.md"
+    },
+    {
+      "id": "QA-F280B796BC4040BE",
+      "title": "Mobile navigation drawer did not open",
+      "severity": "medium",
+      "category": "responsive",
+      "jsonPath": "cases/QA-F280B796BC4040BE.json",
+      "markdownPath": "cases/QA-F280B796BC4040BE.md"
+    },
+    {
       "id": "QA-F57AE45A66471DF5",
       "title": "Accessibility: color-contrast",
       "severity": "medium",
@@ -148,9 +196,21 @@
     }
   ],
   "notes": [
-    "doctors at 390: navigation link not visible, checked direct route",
-    "lab at 390: navigation link not visible, checked direct route",
-    "billing at 390: navigation link not visible, checked direct route",
-    "notifications at 390: navigation link not visible, checked direct route"
+    "patients at 1440: navigation click passed",
+    "doctors at 1440: navigation click passed",
+    "appointments at 1440: navigation click passed",
+    "emr at 1440: navigation click passed",
+    "lab at 1440: navigation click passed",
+    "pharmacy at 1440: navigation click passed",
+    "billing at 1440: navigation click passed",
+    "notifications at 1440: navigation click passed",
+    "patients at 390: navigation click passed",
+    "doctors at 390: menu-did-not-open; checked direct route after navigation failure",
+    "appointments at 390: navigation click passed",
+    "emr at 390: menu-did-not-open; checked direct route after navigation failure",
+    "lab at 390: did-not-navigate; checked direct route after navigation failure",
+    "pharmacy at 390: menu-did-not-open; checked direct route after navigation failure",
+    "billing at 390: did-not-navigate; checked direct route after navigation failure",
+    "notifications at 390: did-not-navigate; checked direct route after navigation failure"
   ]
 }

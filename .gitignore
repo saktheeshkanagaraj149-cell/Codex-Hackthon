@@ -3,4 +3,3 @@ playwright-report/
 test-results/
 reports/run-results.json
 dashboard/dist/
-dashboard/public/qa-data/

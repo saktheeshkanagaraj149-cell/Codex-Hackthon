@@ -8,5 +8,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["qa-runner/**/*.ts", "reporter/**/*.ts"]
+  "include": ["qa-runner/**/*.ts", "reporter/**/*.ts", "tests/**/*.ts"]
 }
