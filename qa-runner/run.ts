@@ -100,8 +100,10 @@ try {
         }
         const axe = await new AxeBuilder({ page }).analyze();
         for (const violation of axe.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')) {
+          const tag = violation.nodes[0]?.html.match(/^<([a-z][a-z0-9-]*)/i)?.[1] || 'element';
           add('a11y', violation.id, `Accessibility: ${violation.id}`, violation.impact === 'critical' ? 'high' : 'medium',
-            [`Run an accessibility scan and inspect the ${violation.id} finding (${violation.nodes.length} affected elements).`]);
+            [`Run an accessibility scan and inspect the ${violation.id} finding (${violation.nodes.length} affected elements).`],
+            { affectedElement: `${tag} (${violation.nodes.length} affected elements)` });
         }
       } catch (error) {
         runNotes.push(`${route} ${viewport.width}x${viewport.height}: check interrupted (${error instanceof Error ? error.name : 'unknown'})`);

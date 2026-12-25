@@ -12,6 +12,7 @@
     "title": { "type": "string", "minLength": 1 },
     "severity": { "enum": ["critical", "high", "medium", "low"] },
     "category": { "enum": ["ui", "console", "network", "a11y", "responsive"] },
+    "affectedElement": { "type": "string", "minLength": 1 },
     "targetUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
     "viewport": {
       "type": "object",

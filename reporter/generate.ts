@@ -26,6 +26,7 @@ for (const item of cases) {
     '', '## Reproduction steps', '', ...item.reproSteps.map((step, i) => `${i + 1}. ${step}`),
     '', '## Evidence', '',
   ];
+  if (item.affectedElement) lines.push(`- Affected element: ${item.affectedElement}`);
   for (const entry of item.consoleErrors) lines.push(`- Console ${entry.level}: ${entry.message}`);
   for (const entry of item.networkFailures) lines.push(`- ${entry.method} ${entry.url} — ${entry.status ?? entry.error}`);
   if (item.screenshotPath) lines.push(`- Layout screenshot: [${item.screenshotPath}](../${item.screenshotPath})`);

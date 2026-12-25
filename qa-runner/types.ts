@@ -4,6 +4,7 @@ export type CaseFile = {
   title: string;
   severity: 'critical' | 'high' | 'medium' | 'low';
   category: 'ui' | 'console' | 'network' | 'a11y' | 'responsive';
+  affectedElement?: string;
   targetUrl: string;
   viewport: Viewport;
   reproSteps: string[];
