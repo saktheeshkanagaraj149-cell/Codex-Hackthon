@@ -31,7 +31,7 @@ Stage 6 verification passed six of six unit tests and the dashboard production b
 | Deploy | Vercel configuration and local production build verified |
 | Automate | GitHub Actions workflow and summary script added and YAML validated |
 
-The Vercel deployment and hosted GitHub Actions run remain to be verified after publishing.
+The [live Vercel deployment](https://codex-hackthon-umber.vercel.app/#overview) and [hosted GitHub Actions run](https://github.com/saktheeshkanagaraj149-cell/Codex-Hackthon/actions/runs/51832110486) succeeded. The latest local hardening commit is `13f66c8`.
 
 ## Milestone notes
 
@@ -43,9 +43,9 @@ Stage 5 verification passed all six unit and sync tests. The browser sweep gener
 
 Stage 6 identified the six mobile failures as a runner readiness race. Commit `cbefdea` fixed the wait, with 16/16 navigation checks passing and 18 validated accessibility cases remaining.
 
-Stage 7 verified clean local Vercel installs, the production build, and dashboard assets in `c919df5`. Hosted deployment remains pending.
+Stage 7 verified clean local Vercel installs, the production build, and dashboard assets in `c919df5`. The hosted deployment is live.
 
-Stage 8 added the GitHub Actions workflow and verified YAML syntax and local summary generation in `e72c69d`. The hosted workflow run remains pending.
+Stage 8 added the GitHub Actions workflow and verified YAML syntax and local summary generation in `e72c69d`. The hosted workflow run succeeded.
 
 Maintainability review hardened incomplete-run handling, destination verification, dashboard sync, and target metadata. CI now type-checks the root project, and the Node minimum is 22.12.0. Root TypeScript, 7/7 tests, the QA sweep, dashboard sync, production build, and asset verification passed locally. Navigation adapter changes were deferred.
 

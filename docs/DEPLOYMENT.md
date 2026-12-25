@@ -34,7 +34,7 @@ The asset check verifies the built summary, referenced cases and screenshots, ev
 
 ## Live URL
 
-Pending Vercel deployment.
+https://codex-hackthon-umber.vercel.app/#overview
 
 ## References
 

@@ -4,6 +4,11 @@ An open source workspace for turning browser QA observations into structured bug
 
 The Medico case study uses read only navigation at [Medico Overview](https://hms-medico-77w5.vercel.app/#overview). The runner captures console and request failures, accessibility findings, navigation problems, and horizontal overflow across desktop and mobile viewports.
 
+## Live Demo & CI Proof
+
+- [Live Dashboard](https://codex-hackthon-umber.vercel.app/#overview)
+- [Verified GitHub Actions Run](https://github.com/saktheeshkanagaraj149-cell/Codex-Hackthon/actions/runs/51832110486)
+
 ## Architecture
 
 | Directory | Purpose |
